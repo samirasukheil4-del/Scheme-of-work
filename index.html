@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Civics Scheme of Work – Form Four</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+        }
+        body {
+            background: #f4f7fc;
+            margin: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .container {
+            max-width: 1400px;
+            width: 100%;
+            background: white;
+            border-radius: 24px;
+            box-shadow: 0 20px 40px rgba(0, 20, 40, 0.12);
+            padding: 24px 20px 32px;
+            overflow-x: auto;
+        }
+        h1 {
+            font-size: 2.1rem;
+            font-weight: 600;
+            color: #0b2b4b;
+            margin-top: 0;
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            letter-spacing: -0.3px;
+        }
+        h1 small {
+            font-size: 0.9rem;
+            font-weight: 400;
+            color: #3e6b8c;
+            margin-left: auto;
+            background: #e9f0f8;
+            padding: 6px 16px;
+            border-radius: 30px;
+        }
+        .toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            gap: 12px;
+        }
+        .btn-group {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .btn {
+            background: white;
+            border: 1px solid #b6c9db;
+            padding: 10px 22px;
+            border-radius: 40px;
+            font-weight: 500;
+            font-size: 0.9rem;
+            color: #1a405e;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.02);
+            letter-spacing: 0.2px;
+        }
+        .btn:hover {
+            background: #e3edf6;
+            border-color: #7c9fbe;
+            box-shadow: 0 6px 12px rgba(26, 64, 94, 0.08);
+        }
+        .btn-primary {
+            background: #1a4b6d;
+            border-color: #1a4b6d;
+            color: white;
+        }
+        .btn-primary:hover {
+            background: #0f3852;
+            border-color: #0f3852;
+            color: white;
+        }
+        .btn-outline {
+            background: transparent;
+            border: 1px dashed #6f8faa;
+            color: #1a405e;
+        }
+        .btn-outline:hover {
+            background: #eaf1f9;
+            border-style: solid;
+        }
+        .status-badge {
+            background: #dff0e0;
+            color: #1d6b2c;
+            font-size: 0.85rem;
+            padding: 6px 18px;
+            border-radius: 30px;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.85rem;
+            min-width: 1280px;
+            table-layout: fixed;
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+        }
+        th {
+            background: #1e3b4f;
+            color: white;
+            font-weight: 600;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            padding: 14px 6px;
+            border-right: 1px solid #2f526b;
+            text-align: center;
+            vertical-align: middle;
+            white-space: nowrap;
+        }
+        th:last-child {
+            border-right: none;
+        }
+        td {
+            border: 1px solid #cbdae7;
+            padding: 8px 8px;
+            vertical-align: top;
+            background-color: #ffffff;
+            word-break: break-word;
+            line-height: 1.4;
+        }
+        tr:nth-child(even) td {
+            background-color: #fafcff;
+        }
+        td[contenteditable="true"] {
+            background-color: #fffef7;
+            transition: background 0.15s;
+            outline: none;
+        }
+        td[contenteditable="true"]:focus {
+            background-color: #ffffe6;
+            box-shadow: inset 0 0 0 2px #aac7e0;
+        }
+        .table-wrapper {
+            overflow-x: auto;
+            border-radius: 14px;
+            border: 1px solid #d6e2ed;
+        }
+        .note {
+            margin-top: 18px;
+            font-size: 0.8rem;
+            color: #3e617c;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            flex-wrap: wrap;
+            background: #f0f6fd;
+            padding: 10px 18px;
+            border-radius: 40px;
+        }
+        .col-date { width: 6%; }
+        .col-week { width: 5%; }
+        .col-comp { width: 8%; }
+        .col-topic { width: 8%; }
+        .col-sub { width: 10%; }
+        .col-obj { width: 8%; }
+        .col-specific { width: 10%; }
+        .col-teach { width: 9%; }
+        .col-learn { width: 9%; }
+        .col-assess { width: 9%; }
+        .col-ref { width: 9%; }
+        .col-remark { width: 9%; }
+        /* slight adjustments for better fit */
+        td, th {
+            font-size: 0.78rem;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>
+        📘 Civics Scheme of Work – Form Four
+        <small>Culture & Globalization</small>
+    </h1>
+
+    <div class="toolbar">
+        <div class="btn-group">
+            <button class="btn btn-primary" id="saveBtn">
+                💾 Save Changes
+            </button>
+            <button class="btn btn-outline" id="resetBtn">
+                🔄 Reset to Default
+            </button>
+            <button class="btn" id="addRowBtn">
+                ➕ Add Row
+            </button>
+        </div>
+        <div class="status-badge" id="statusMsg">
+            ✏️ All cells editable · click to edit
+        </div>
+    </div>
+
+    <div class="table-wrapper">
+        <table id="schemeTable">
+            <thead>
+                <tr>
+                    <th class="col-date">Date</th>
+                    <th class="col-week">Week</th>
+                    <th class="col-comp">Competence</th>
+                    <th class="col-topic">Topic</th>
+                    <th class="col-sub">Subtopic</th>
+                    <th class="col-obj">Objective</th>
+                    <th class="col-specific">Specific Objectives</th>
+                    <th class="col-teach">Teaching Activities</th>
+                    <th class="col-learn">Learning Activities</th>
+                    <th class="col-assess">Assessment</th>
+                    <th class="col-ref">References</th>
+                    <th class="col-remark">Remarks</th>
+                </tr>
+            </thead>
+            <tbody id="tableBody">
+                <!-- data rows will be inserted via JavaScript (editable) -->
+            </tbody>
+        </table>
+    </div>
+
+    <div class="note">
+        <span>✏️ <strong>Editable:</strong> click any cell to modify.</span>
+        <span>💾 <strong>Save:</strong> stores changes in your browser (localStorage).</span>
+        <span>📌 Topics: Culture & its subtopics / Globalization & its subtopics.</span>
+    </div>
+</div>
+
+<script>
+    (function() {
+        // ---------- DEFAULT DATA (Form Four Civics – Culture & Globalization) ----------
+        const defaultRows = [
+            // CULTURE & SUBTOPICS (rows 1–5)
+            {
+                date: "Week 1",
+                week: "1",
+                competence: "Cultural awareness & identity",
+                topic: "Culture",
+                subtopic: "Meaning and elements of culture",
+                objective: "Understand the concept of culture and its components",
+                specific: "Define culture; identify elements (norms, values, language, symbols)",
+                teach: "Lecture, brainstorming, multimedia presentation",
+                learn: "Listen, ask questions, discuss local examples",
+                assess: "Oral questions, short quiz",
+                ref: "Civics textbook Form IV, pp. 12–18",
+                remark: "Introduce key terms"
+            },
+            {
+                date: "Week 2",
+                week: "2",
+                competence: "Cultural diversity & tolerance",
+                topic: "Culture",
+                subtopic: "Cultural diversity and changes",
+                objective: "Analyze cultural diversity and factors of cultural change",
+                specific: "Explain cultural variation; identify causes of cultural change (globalization, migration)",
+                teach: "Group discussion, case study, video clip",
+                learn: "Group work, present findings, reflect on own culture",
+                assess: "Group presentation, written reflection",
+                ref: "Civics textbook Form IV, pp. 19–27; supplementary handouts",
+                remark: "Link to local community"
+            },
+            {
+                date: "Week 3",
+                week: "3",
+                competence: "Respect for cultural heritage",
+                topic: "Culture",
+                subtopic: "Cultural heritage and preservation",
+                objective: "Appreciate the importance of preserving cultural heritage",
+                specific: "Identify tangible and intangible heritage; suggest preservation measures",
+                teach: "Field trip (virtual), guest speaker, gallery walk",
+                learn: "Take notes, ask questions, create a poster",
+                assess: "Poster presentation, observation checklist",
+                ref: "UNESCO heritage documents; Civics textbook pp. 28–34",
+                remark: "Encourage local heritage project"
+            },
+            {
+                date: "Week 4",
+                week: "4",
+                competence: "Social cohesion & ethical living",
+                topic: "Culture",
+                subtopic: "Cultural practices and social norms",
+                objective: "Evaluate the role of cultural practices in social cohesion",
+                specific: "Describe common cultural practices; discuss their positive and negative impacts",
+                teach: "Debate, role-play, think-pair-share",
+                learn: "Participate in debate, role-play, write a short essay",
+                assess: "Debate rubric, essay evaluation",
+                ref: "Civics textbook Form IV, pp. 35–42; selected articles",
+                remark: "Promote critical thinking"
+            },
+            {
+                date: "Week 5",
+                week: "5",
+                competence: "Global citizenship & cultural exchange",
+                topic: "Culture",
+                subtopic: "Culture and globalization interface",
+                objective: "Examine how globalization affects culture",
+                specific: "Explain cultural diffusion, hybridization and cultural homogenization",
+                teach: "Class discussion, news analysis, pair work",
+                learn: "Analyze news clips, discuss in pairs, share insights",
+                assess: "Class participation, short written response",
+                ref: "Civics textbook pp. 43–48; online news resources",
+                remark: "Bridge to globalization topic"
+            },
+
+            // GLOBALIZATION & SUBTOPICS (rows 6–10)
+            {
+                date: "Week 6",
+                week: "6",
+                competence: "Understanding global interdependence",
+                topic: "Globalization",
+                subtopic: "Meaning, forms and dimensions",
+                objective: "Define globalization and identify its forms",
+                specific: "Describe economic, political, cultural and technological globalization",
+                teach: "Lecture, concept mapping, Q&A",
+                learn: "Take notes, create a concept map, ask questions",
+                assess: "Concept map assessment, oral quiz",
+                ref: "Civics textbook Form IV, pp. 49–56",
+                remark: "Clarify misconceptions"
+            },
+            {
+                date: "Week 7",
+                week: "7",
+                competence: "Critical analysis of global forces",
+                topic: "Globalization",
+                subtopic: "Drivers and actors of globalization",
+                objective: "Identify key drivers and actors of globalization",
+                specific: "List drivers (technology, trade, migration) and actors (MNCs, NGOs, governments)",
+                teach: "Group research, presentation, teacher summary",
+                learn: "Research in groups, present findings, peer feedback",
+                assess: "Group research report, presentation rubric",
+                ref: "Civics textbook pp. 57–63; case studies",
+                remark: "Use current examples"
+            },
+            {
+                date: "Week 8",
+                week: "8",
+                competence: "Evaluating benefits and challenges",
+                topic: "Globalization",
+                subtopic: "Positive and negative impacts of globalization",
+                objective: "Assess the advantages and disadvantages of globalization",
+                specific: "Discuss economic growth, cultural exchange vs. inequality, environmental issues",
+                teach: "Structured debate, case study analysis, think-pair-share",
+                learn: "Debate, analyze case studies, write pros/cons list",
+                assess: "Debate performance, written list",
+                ref: "Civics textbook pp. 64–70; news articles",
+                remark: "Encourage balanced view"
+            },
+            {
+                date: "Week 9",
+                week: "9",
+                competence: "Global governance & cooperation",
+                topic: "Globalization",
+                subtopic: "Global institutions and cooperation",
+                objective: "Understand the role of international organizations",
+                specific: "Describe UN, WTO, IMF, World Bank; explain their functions",
+                teach: "Mini-lecture, jigsaw method, video",
+                learn: "Jigsaw group work, note-taking, Q&A",
+                assess: "Jigsaw group quiz, short answer test",
+                ref: "Civics textbook pp. 71–77; UN website",
+                remark: "Link to current affairs"
+            },
+            {
+                date: "Week 10",
+                week: "10",
+                competence: "Responsible global citizenship",
+                topic: "Globalization",
+                subtopic: "Globalization and sustainable development",
+                objective: "Explore the relationship between globalization and sustainable development",
+                specific: "Discuss how globalization can support or hinder SDGs; suggest responsible actions",
+                teach: "Project-based learning, discussion, brainstorming",
+                learn: "Develop an action plan, group presentation",
+                assess: "Action plan rubric, presentation",
+                ref: "Civics textbook pp. 78–84; SDG resources",
+                remark: "Promote active citizenship"
+            }
+        ];
+
+        // ---------- TABLE RENDERING & EDITABILITY ----------
+        const tableBody = document.getElementById('tableBody');
+        const statusMsg = document.getElementById('statusMsg');
+
+        // Helper to create a row from data object
+        function createRowFromData(data) {
+            const tr = document.createElement('tr');
+            // Columns: date, week, competence, topic, subtopic, objective, specific, teach, learn, assess, ref, remark
+            const fields = [
+                data.date || '',
+                data.week || '',
+                data.competence || '',
+                data.topic || '',
+                data.subtopic || '',
+                data.objective || '',
+                data.specific || '',
+                data.teach || '',
+                data.learn || '',
+                data.assess || '',
+                data.ref || '',
+                data.remark || ''
+            ];
+
+            fields.forEach((value, index) => {
+                const td = document.createElement('td');
+                td.setAttribute('contenteditable', 'true');
+                td.textContent = value;
+                // Add data-column index for easier reading (optional)
+                td.dataset.colIndex = index;
+                tr.appendChild(td);
+            });
+            return tr;
+        }
+
+        // Load data from localStorage or use default
+        function loadTableData() {
+            const stored = localStorage.getItem('civicsSchemeFormFour');
+            if (stored) {
+                try {
+                    const parsed = JSON.parse(stored);
+                    if (Array.isArray(parsed) && parsed.length > 0) {
+                        return parsed;
+                    }
+                } catch (e) {
+                    console.warn('Could not parse stored data, using defaults.');
+                }
+            }
+            return defaultRows;
+        }
+
+        // Render table with given data array
+        function renderTable(dataArray) {
+            tableBody.innerHTML = '';
+            dataArray.forEach(rowData => {
+                tableBody.appendChild(createRowFromData(rowData));
+            });
+        }
+
+        // Extract current table data (for saving)
+        function extractTableData() {
+            const rows = Array.from(tableBody.querySelectorAll('tr'));
+            return rows.map(tr => {
+                const cells = Array.from(tr.querySelectorAll('td'));
+                // Map column index to property names
+                const rowObj = {
+                    date: cells[0]?.textContent || '',
+                    week: cells[1]?.textContent || '',
+                    competence: cells[2]?.textContent || '',
+                    topic: cells[3]?.textContent || '',
+                    subtopic: cells[4]?.textContent || '',
+                    objective: cells[5]?.textContent || '',
+                    specific: cells[6]?.textContent || '',
+                    teach: cells[7]?.textContent || '',
+                    learn: cells[8]?.textContent || '',
+                    assess: cells[9]?.textContent || '',
+                    ref: cells[10]?.textContent || '',
+                    remark: cells[11]?.textContent || ''
+                };
+                return rowObj;
+            });
+        }
+
+        // Save to localStorage
+        function saveToLocalStorage() {
+            const data = extractTableData();
+            localStorage.setItem('civicsSchemeFormFour', JSON.stringify(data));
+            statusMsg.innerHTML = '✅ Saved! Changes stored locally.';
+            setTimeout(() => {
+                statusMsg.innerHTML = '✏️ All cells editable · click to edit';
+            }, 2000);
+        }
+
+        // Reset to default (and update localStorage)
+        function resetToDefault() {
+            if (confirm('Reset the table to default Form Four Civics content? Your current edits will be lost.')) {
+                localStorage.removeItem('civicsSchemeFormFour');
+                renderTable(defaultRows);
+                statusMsg.innerHTML = '🔄 Reset to default scheme of work.';
+                setTimeout(() => {
+                    statusMsg.innerHTML = '✏️ All cells editable · click to edit';
+                }, 2000);
+            }
+        }
+
+        // Add a new empty row
+        function addEmptyRow() {
+            const emptyRow = {
+                date: '',
+                week: '',
+                competence: '',
+                topic: '',
+                subtopic: '',
+                objective: '',
+                specific: '',
+                teach: '',
+                learn: '',
+                assess: '',
+                ref: '',
+                remark: ''
+            };
+            const tr = createRowFromData(emptyRow);
+            tableBody.appendChild(tr);
+            statusMsg.innerHTML = '➕ New row added (edit cells as needed)';
+            setTimeout(() => {
+                statusMsg.innerHTML = '✏️ All cells editable · click to edit';
+            }, 1800);
+        }
+
+        // ---------- INITIALIZATION ----------
+        const initialData = loadTableData();
+        renderTable(initialData);
+
+        // ---------- EVENT LISTENERS ----------
+        document.getElementById('saveBtn').addEventListener('click', saveToLocalStorage);
+        document.getElementById('resetBtn').addEventListener('click', resetToDefault);
+        document.getElementById('addRowBtn').addEventListener('click', addEmptyRow);
+
+        // Optional: auto-save warning? We'll keep manual save as requested.
+        // Also, we can listen to blur on cells to update status? Not needed.
+
+        // Make sure the table is fully editable (contenteditable already set in createRow)
+        // Also handle paste as plain text to avoid messy HTML? Could add, but not necessary.
+        // To prevent XSS or formatting, we could intercept paste, but it's fine for simple use.
+
+        // Add a small listener to track edits (just visual feedback)
+        tableBody.addEventListener('input', (e) => {
+            if (e.target.matches('td[contenteditable="true"]')) {
+                statusMsg.innerHTML = '✏️ Editing... (save to keep changes)';
+            }
+        });
+
+        // Set status back after a while if idle
+        let idleTimer;
+        tableBody.addEventListener('input', () => {
+            clearTimeout(idleTimer);
+            idleTimer = setTimeout(() => {
+                statusMsg.innerHTML = '✏️ All cells editable · click to edit';
+            }, 4000);
+        });
+
+        // If user clicks save, also update status
+        // Already handled.
+    })();
+</script>
+</body>
+</html>
